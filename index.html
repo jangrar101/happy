@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080706">
+  <title>Goodbye 2026 · Welcome 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#080706;color:#f8f1e4;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+    .serif{font-family:'Playfair Display',serif}.gold{background:linear-gradient(110deg,#fff2bd,#d7ad53 48%,#fff0b0);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .glow{text-shadow:0 0 24px #e7c36b66,0 0 80px #e7c36b2b}.glass{background:linear-gradient(145deg,#ffffff12,#ffffff05);border:1px solid #e8c77b40;backdrop-filter:blur(14px);box-shadow:0 18px 70px #0009}
+    .gold-btn{background:linear-gradient(120deg,#f5dfa0,#b88b3d);color:#17120a;transition:.25s}.gold-btn:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 8px 28px #d9b45e55}
+    .outline-btn{border:1px solid #d9b45e88;color:#f2d99b;transition:.2s}.outline-btn:hover{background:#d9b45e18}
+    .intro{min-height:100svh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:36px 18px}
+    .year-stage{position:relative;min-height:250px;display:flex;align-items:center;justify-content:center;width:100%;max-width:900px}
+    .year{font-size:clamp(6rem,24vw,15rem);line-height:1;font-weight:800;letter-spacing:-.07em;position:absolute;white-space:nowrap}
+    #year2026{color:#d9d1c2;text-shadow:0 8px 30px #fff2;transition:opacity 2s ease,filter 2s ease}
+    #year2027{opacity:0;transform:scale(.55);transition:opacity .8s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+    #year2027.show{opacity:1;transform:scale(1)}
+    .particle{position:absolute;width:9px;height:9px;background:linear-gradient(135deg,#fff1b8,#b78631);border-radius:2px;box-shadow:0 0 15px #e8c77b;pointer-events:none;z-index:5}
+    .shattering #year2026{opacity:0;filter:blur(8px)}
+    .eyebrow{letter-spacing:.35em;text-transform:uppercase;color:#d8bd7e;font-size:11px}
+    .hidden-section{display:none}.hidden-section.reveal{display:block;animation:fadeUp .9s both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+    .spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe6a0;box-shadow:0 0 12px 3px #e8c77b88;animation:twinkle 3s infinite ease-in-out}
+    @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.5)}}
+    .wish-card{border:1px solid #d9b45e35;background:#ffffff08;transition:.25s}.wish-card:hover{transform:translateY(-5px);border-color:#d9b45e88}
+    input{color:#fff;background:#ffffff0b;border:1px solid #d9b45e55;outline:none}input:focus{border-color:#e8c77b}
+    .number{font-variant-numeric:tabular-nums}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    /* Extra beauty + animations */
+    body{background:radial-gradient(ellipse at 50% -10%,#2a1d3f 0%,#120d18 38%,#080706 75%) fixed #080706}
+    #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+    .gold{background-size:220% auto;animation:shine 5s linear infinite}
+    @keyframes shine{to{background-position:220% center}}
+    .year-stage::before{content:"";position:absolute;width:min(80vw,520px);aspect-ratio:1;border-radius:50%;background:conic-gradient(transparent,#e8c77b55,transparent 30%,transparent 50%,#a880ff33,transparent 80%);-webkit-mask:radial-gradient(transparent 62%,#000 63%,transparent 71%);mask:radial-gradient(transparent 62%,#000 63%,transparent 71%);animation:spin 12s linear infinite;pointer-events:none}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    #transformBtn{animation:pulse 2s infinite}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 #e8c77b88}100%{box-shadow:0 0 0 18px #e8c77b00}}
+    #wishContent.reveal .wish-card{animation:fadeUp .8s backwards}
+    #wishContent.reveal .wish-card:nth-child(2){animation-delay:.2s}
+    #wishContent.reveal .wish-card:nth-child(3){animation-delay:.4s}
+    .wish-card:hover{box-shadow:0 16px 45px #e8c77b26}
+    .maker{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;margin-top:10px;display:inline-block}
+    .photo{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;border:2px solid #d9b45e66;animation:fadeUp .8s both;transition:transform .35s,box-shadow .35s}
+    .photo:hover{transform:scale(1.05) rotate(-1.5deg);box-shadow:0 14px 40px #e8c77b44}
+  </style>
+</head>
+<body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="welcome" style="position:fixed;inset:0;z-index:15;overflow:auto;background:#100c17;display:flex;padding:24px">
+    <div class="glass rounded-3xl p-7 text-center" style="margin:auto;max-width:420px;width:100%">
+      <img id="fromPhoto" src="photos/me.jpg" alt="Sender photo" class="photo" style="max-width:240px;margin:0 auto 18px">
+      <h2 class="serif text-4xl gold">Happy New Year 2027</h2>
+      <p id="fromMsg" class="text-white/75 leading-7 mt-4"></p>
+      <p class="serif text-xl gold mt-4">From <span id="fromName"></span></p>
+      <input id="senderName" class="rounded-full px-5 py-3 mt-6 w-full text-center" maxlength="40" placeholder="Apna naam likho" aria-label="Apna naam">
+      <button id="nameBtn" class="gold-btn rounded-full px-6 py-3 mt-3 font-bold">Apne naam se bhejo</button>
+      <p id="nameStatus" class="text-xs text-amber-100/70 mt-2 break-all" role="status"></p>
+      <button id="makeOwn" class="gold-btn rounded-full px-6 py-3 mt-6 font-bold">Apna wish banao</button><br>
+      <button id="closeWelcome" class="outline-btn rounded-full px-6 py-2 mt-3 text-sm">Website dekho</button>
+    </div>
+  </div>
+  <section id="creator" class="hidden max-w-md mx-auto px-5 py-10 text-center">
+    <h2 class="serif text-4xl gold mb-6">Apna wish banao</h2>
+    <form id="cardForm" class="flex flex-col gap-3">
+      <input id="myName" class="rounded-full px-5 py-3" maxlength="40" placeholder="Aapka naam" aria-label="Aapka naam" required>
+      <input id="myMsg" class="rounded-full px-5 py-3" maxlength="160" placeholder="Aapka message" aria-label="Aapka message">
+      <label class="text-sm text-white/60">Aapki photo <input id="myPhoto" type="file" accept="image/*" class="rounded-2xl p-3 w-full mt-2"></label>
+      <button class="gold-btn rounded-full py-3 font-bold">Card banao</button>
+    </form>
+    <div id="cardResult" class="hidden mt-6">
+      <canvas id="card" width="1080" height="1350" style="width:100%;border-radius:20px"></canvas>
+      <button id="sendCard" class="gold-btn rounded-full px-6 py-3 mt-4 font-bold">Photo wish bhejo</button>
+      <button id="sendLink" class="outline-btn rounded-full px-6 py-3 mt-4">Link copy karo</button>
+    </div>
+    <p id="cardStatus" class="text-xs text-amber-100/70 mt-4 break-all" role="status"></p>
+  </section>
+  <section class="intro" id="intro">
+    <div id="stars" class="absolute inset-0 pointer-events-none"></div>
+    <div class="absolute w-80 h-80 rounded-full bg-amber-500/10 blur-[100px] -top-24 -left-24"></div>
+    <div class="absolute w-96 h-96 rounded-full bg-yellow-700/10 blur-[110px] -bottom-28 -right-24"></div>
+    <div class="relative z-10 w-full max-w-4xl text-center">
+      <p class="eyebrow mb-7">One year ends · Another story begins</p>
+      <div class="year-stage" id="yearStage">
+        <div id="year2026" class="year serif">2026</div>
+        <div id="year2027" class="year serif gold glow">2027</div>
+      </div>
+      <p id="introLine" class="text-white/55 text-sm sm:text-base mt-3 mb-8">Every ending makes room for a beautiful beginning.</p>
+      <button id="transformBtn" class="gold-btn rounded-full px-8 py-4 font-bold text-sm sm:text-base">Break 2026 · Create 2027 <span aria-hidden="true">✦</span></button>
+      <div id="afterTransform" class="hidden-section mt-7">
+        <p class="serif text-2xl sm:text-3xl gold mb-5">A fresh year. A fresh beginning.</p>
+        <button id="wishBtn" class="outline-btn rounded-full px-8 py-3 text-sm font-semibold">Open my New Year wish ↓</button>
+      </div>
+      <p class="text-white/25 text-[10px] tracking-[.25em] mt-12">GOODBYE 2026 · HELLO 2027</p>
+      <p class="maker gold">Made by Manoj Jangra</p>
+    </div>
+  </section>
+
+  <main id="wishContent" class="hidden-section">
+    <section class="max-w-5xl mx-auto px-5 pt-12 pb-16 text-center">
+      <p class="eyebrow">A message from the heart</p>
+      <h1 class="serif text-5xl sm:text-7xl gold glow mt-4">Happy New Year 2027</h1>
+      <p class="max-w-2xl mx-auto text-white/60 leading-8 mt-6">May this year bring you new hopes, beautiful memories, good health, success and countless reasons to smile. May every day take you one step closer to your dreams.</p>
+      <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-xl mx-auto mt-10" aria-label="Countdown to New Year">
+        <div class="glass rounded-2xl py-4"><div id="days" class="number serif text-3xl sm:text-5xl gold">000</div><div class="text-[10px] tracking-widest text-white/45 mt-2">DAYS</div></div>
+        <div class="glass rounded-2xl py-4"><div id="hours" class="number serif text-3xl sm:text-5xl gold">00</div><div class="text-[10px] tracking-widest text-white/45 mt-2">HOURS</div></div>
+        <div class="glass rounded-2xl py-4"><div id="minutes" class="number serif text-3xl sm:text-5xl gold">00</div><div class="text-[10px] tracking-widest text-white/45 mt-2">MINUTES</div></div>
+        <div class="glass rounded-2xl py-4"><div id="seconds" class="number serif text-3xl sm:text-5xl gold">00</div><div class="text-[10px] tracking-widest text-white/45 mt-2">SECONDS</div></div>
+      </div>
+      <p id="countdownNote" class="text-xs text-white/35 mt-4">Countdown to 1 January 2027 · Your local time</p>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-5 py-12">
+      <div class="text-center mb-10"><p class="eyebrow">Wishes for you</p><h2 class="serif text-4xl sm:text-5xl mt-3">Make it a year to <span class="gold">remember</span></h2></div>
+      <div class="grid md:grid-cols-3 gap-5">
+        <article class="wish-card rounded-3xl p-7"><div class="text-3xl mb-5">✦</div><h3 class="serif text-2xl gold mb-3">New Beginnings</h3><p class="text-white/60 leading-7 text-sm">May every sunrise bring fresh energy, every challenge make you stronger, and every new beginning take you closer to your dreams.</p></article>
+        <article class="wish-card rounded-3xl p-7"><div class="text-3xl mb-5">♡</div><h3 class="serif text-2xl gold mb-3">Love & Happiness</h3><p class="text-white/60 leading-7 text-sm">May your days be filled with laughter, your home with warmth, and your life with people who make every moment special.</p></article>
+        <article class="wish-card rounded-3xl p-7"><div class="text-3xl mb-5">✧</div><h3 class="serif text-2xl gold mb-3">Success & Peace</h3><p class="text-white/60 leading-7 text-sm">May 2027 reward your hard work with success and give you courage to keep moving forward with peace in your heart.</p></article>
+      </div>
+      <div class="glass rounded-3xl p-7 sm:p-10 mt-8 text-center">
+        <p class="eyebrow">A special message</p>
+        <p class="serif text-2xl sm:text-3xl leading-relaxed mt-5">“May your 2027 sparkle with <span class="gold">hope, kindness and unforgettable moments.</span> Here's to making every day count!”</p>
+        <div class="flex flex-wrap justify-center gap-3 mt-8"><button id="shareBtn" class="gold-btn rounded-full px-6 py-3 text-sm font-bold">Share this wish</button><button id="copyBtn" class="outline-btn rounded-full px-6 py-3 text-sm">Copy message</button></div>
+        <p id="actionStatus" class="text-xs text-amber-100/60 mt-4" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="max-w-5xl mx-auto px-5 py-12 text-center">
+      <h2 class="serif text-4xl sm:text-5xl gold">Yaadein · My Photos</h2>
+      <p class="text-white/50 text-sm mt-3 mb-6">2026 ki khaas yaadein</p>
+      <label class="gold-btn inline-block cursor-pointer rounded-full px-6 py-3 text-sm font-bold">Add photos<input id="photoInput" type="file" accept="image/*" multiple class="sr-only"></label>
+      <div id="gallery" class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8"></div>
+    </section>
+
+    <section class="max-w-3xl mx-auto px-5 py-12 pb-24">
+      <div class="text-center mb-8"><p class="eyebrow">Make it meaningful</p><h2 class="serif text-4xl mt-3">My 2027 resolutions</h2><p class="text-white/50 text-sm mt-3">Write a goal and save it in this browser.</p></div>
+      <form id="resolutionForm" class="flex flex-col sm:flex-row gap-3"><input id="resolutionInput" class="rounded-full px-5 py-3 flex-1" maxlength="120" placeholder="This year, I will..." aria-label="Your resolution" required><button class="gold-btn rounded-full px-7 py-3 font-bold text-sm" type="submit">Add resolution</button></form>
+      <ul id="resolutionList" class="space-y-3 mt-6"></ul><p class="text-center text-xs text-white/35 mt-5">Your resolutions stay on this device/browser only.</p>
+    </section>
+  </main>
+  <footer class="border-t border-amber-200/10 py-8 text-center text-xs text-white/50">Wishing you a wonderful 2027<br><span class="maker gold">Made by Manoj Jangra</span></footer>
+  <script src="script.js"></script>
+  <script src="wish.js"></script>
+</body>
+</html>
